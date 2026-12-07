@@ -132,6 +132,20 @@ function show() {
   }
 }
 
+$('#open-register').addEventListener('click', () => {
+  $('#login').hidden = true;
+  $('#register').hidden = false;
+  $('#register-key').focus();
+});
+
+$('#back-login').addEventListener('click', () => {
+  $('#register').reset();
+  $('#register .form-error').textContent = '';
+  $('#register').hidden = true;
+  $('#login').hidden = false;
+  $('#login-key').focus();
+});
+
 for (const [selector, action] of [
   ['#login', 'login'],
   ['#change', 'password'],

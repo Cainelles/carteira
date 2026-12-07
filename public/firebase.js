@@ -2,6 +2,7 @@ import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.10.0/fireba
 import {
   getAuth,
   signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
   signOut,
   updatePassword,
 } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
@@ -127,11 +128,71 @@ export async function access(action, input) {
     return null;
   }
 
+  if (action === 'register') {
+    return register(input);
+  }
+
   if (action === 'password') {
     return createPassword(input);
   }
 
   return login(input);
+}
+
+async function register(input) {
+  const key = String(input.key ?? '').trim().toUpperCase();
+  const password = String(input.password ?? '');
+
+  if (!KEY_PATTERN.test(key)) {
+    throw new Error('Informe uma chave válida.');
+  }
+
+  if (password.length < 6 || password.length > 128) {
+    throw new Error('Use uma senha de 6 a 128 caracteres.');
+  }
+
+  if (password !== input.confirmation) {
+    throw new Error('As senhas precisam ser iguais.');
+  }
+
+  let credential;
+
+  try {
+    credential = await createUserWithEmailAndPassword(
+      auth,
+      emailForKey(key),
+      password,
+    );
+  } catch (error) {
+    if (error.code === 'auth/email-already-in-use') {
+      throw new Error('Essa chave já possui uma conta cadastrada.');
+    }
+
+    throw error;
+  }
+
+  try {
+    await setDoc(profileRef(credential.user), {
+      chave: key,
+      admin: false,
+      ativado: true,
+    });
+
+    return await readProfile(credential.user);
+
+  } catch (error) {
+    try {
+      await credential.user.delete();
+    } finally {
+      await signOut(auth);
+    }
+
+    if (error.code === 'permission-denied') {
+      throw new Error('Essa chave não foi liberada pelo administrador.');
+    }
+
+    throw error;
+  }
 }
 
 async function login(input) {

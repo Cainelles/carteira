@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -5,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102820">
   <title>Gestão da Carteira</title>
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="app.js"></script>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
 </head>
 <body>
   <template id="brand">
@@ -27,6 +28,8 @@
     </div>
 
     <div class="access-content">
+
+      <!-- LOGIN -->
       <form id="login" hidden>
         <h2>Acesse sua conta</h2>
         <p>Entre com a chave fornecida pelo administrador.</p>
@@ -41,8 +44,40 @@
 
         <button class="primary" type="submit">Entrar</button>
         <p class="form-error" role="alert"></p>
+
+        <button id="open-register" class="quiet" type="button">
+          Criar acesso
+        </button>
       </form>
 
+      <!-- CADASTRO -->
+      <form id="register" hidden>
+        <h2>Crie sua conta</h2>
+        <p>Informe sua chave autorizada e escolha sua senha.</p>
+
+        <label for="register-key">Chave</label>
+        <input id="register-key" name="key"
+               autocomplete="username" maxlength="40" required>
+
+        <label for="register-password">Senha</label>
+        <input id="register-password" name="password" type="password"
+               autocomplete="new-password" minlength="8"
+               maxlength="128" required>
+
+        <label for="register-confirmation">Confirme sua senha</label>
+        <input id="register-confirmation" name="confirmation" type="password"
+               autocomplete="new-password" minlength="8"
+               maxlength="128" required>
+
+        <button class="primary" type="submit">Criar minha conta</button>
+        <p class="form-error" role="alert"></p>
+
+        <button id="back-login" class="quiet" type="button">
+          Voltar ao login
+        </button>
+      </form>
+
+      <!-- ALTERAÇÃO DE SENHA -->
       <form id="change" hidden>
         <h2>Crie sua nova senha</h2>
         <p>Use pelo menos 8 caracteres para concluir o primeiro acesso.</p>
@@ -59,6 +94,7 @@
         <p class="form-error" role="alert"></p>
         <button class="quiet logout" type="button">Voltar ao login</button>
       </form>
+
     </div>
   </section>
 

@@ -96,6 +96,8 @@ function show() {
   $('#access').hidden = ready;
   $('#login').hidden = Boolean(user);
   $('#change').hidden = !user?.first;
+  $('#register').hidden = true;
+  $('#open-register').hidden = Boolean(user);
 
   if (!ready) {
     clearViews();
@@ -130,7 +132,12 @@ function show() {
   }
 }
 
-for (const [selector, action] of [['#login', 'login'], ['#change', 'password']]) {
+for (const [selector, action] of [
+  ['#login', 'login'],
+  ['#change', 'password'],
+  ['#register', 'register'],
+]) {
+
   const form = $(selector);
 
   form.addEventListener('submit', async event => {

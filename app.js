@@ -133,8 +133,12 @@ function show() {
 }
 
 $('#open-register').addEventListener('click', () => {
+  console.log('Botão Criar acesso clicado');
+
   $('#login').hidden = true;
+  $('#change').hidden = true;
   $('#register').hidden = false;
+
   $('#register-key').focus();
 });
 

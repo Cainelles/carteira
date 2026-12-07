@@ -1,13 +1,13 @@
-import { mountOrdensCnpa } from './ordens-cnpa.js';
+import { mountOrdensCnpa } from './public/ordens-cnpa.js';
 let cnpa;
 import {
   mountAppropriacao, mountApropriacoesSemanais, renderPlanningOverview,
-} from './indicadores.js';
-import { access, session, uploadSource, watchSource } from './firebase.js';
-import { mountProgramacao } from './programacao.js';
-import { createConfAent, mountConfAent, renderConfOverview } from './conf-aent.js';
-import { mountCarteiraOrdens } from './carteira-ordens.js';
-import { mountNivelamento } from './nivelamento.js';
+} from './public/indicadores.js';
+import { access, session, uploadSource, watchSource } from './public/firebase.js';
+import { mountProgramacao } from './public/programacao.js';
+import { createConfAent, mountConfAent, renderConfOverview } from './public/conf-aent.js';
+import { mountCarteiraOrdens } from './public/carteira-ordens.js';
+import { mountNivelamento } from './public/nivelamento.js';
 
 const $ = selector => document.querySelector(selector);
 const menu = $('#menu') ?? $('#app aside nav');
